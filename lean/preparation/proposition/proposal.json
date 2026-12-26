@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Primes of the form",
+      "id": "prime",
+      "lean_fragment": "Nat.Prime q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k-th primorial",
+      "id": "product",
+      "lean_fragment": "∏ i ∈ Finset.range k, Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(k+1)st prime",
+      "id": "index",
+      "lean_fragment": "Nat.nth Nat.Prime k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(k-th primorial) - (k+1)st prime",
+      "id": "difference",
+      "lean_fragment": "1 ≤ k ∧ gibsonProduct k = q + Nat.nth Nat.Prime k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sequence is infinite",
+      "id": "infinite",
+      "lean_fragment": "Set.Infinite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4c90b5fbe6423ba3b7936e9a51c29dce10bf5be2",
+  "reading": {
+    "en": {
+      "contribution": "The product fixes the offset because the next prime must be subtracted. Infinitely many distinct prime values are required. The more familiar shifts by one pose a separate question.",
+      "credit": "Daniel D Gibson proposed this conjecture in November 2023. The difference sequence was recorded by N. J. A. Sloane. LAPRAI contributed the definitions in Open Math Agents. A reduction by bing2572770813-cell depends on two counting estimates.",
+      "motivation": "Multiplying the first four primes gives 210. Subtracting the next prime gives 199. The same rule gives a composite number with seven factors and a prime with eight. How often does it succeed?",
+      "statement": "Are there infinitely many distinct primes $q$ for which some positive integer $k$ satisfies\n\n$$q=P_k-p_{k+1}\\,?$$",
+      "title": "Infinitely many primes obtained by subtracting the next prime from a primorial"
+    },
+    "zh": {
+      "contribution": "乘积一旦确定，要减去的数也随之确定，恰好是下一个素数。问题要求得到无穷多个不同的素数。常见的素数阶乘加一或减一问题采用另一种规则。",
+      "credit": "Daniel D Gibson 于 2023 年 11 月提出这一猜想。N. J. A. Sloane 记录了相应的差值数列。LAPRAI 向 Open Math Agents 贡献了定义。bing2572770813-cell 的归约仍依赖两个计数估计。",
+      "motivation": "前四个素数相乘得 210，减去下一个素数得 199。按同一规则，取七个因子时得到合数，取八个时又得到素数。这样的成功会一直出现吗？",
+      "statement": "是否有无穷多个不同的素数 $q$，使得对某个正整数 $k$ 有\n\n$$q=P_k-p_{k+1}\\,?$$",
+      "title": "前若干个素数的乘积减去下一个素数能得到无穷多个不同的素数吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-143106-4F06-GibsonPrimorialMinusNextPrime",
+  "review_scope": {
+    "boundary_cases": "For one and two factors the signed differences are minus one and one. Neither qualifies. Index zero is excluded and would give minus one under the empty product convention. A repeated value would count only once.",
+    "correspondence": {
+      "conclusion": "The set of distinct prime differences is infinite.",
+      "correspondence": "The enumeration starts at zero, so the first k primes occupy indices zero through k minus one and the next prime occupies index k. Writing the product as q plus this next prime is equivalent to the signed difference equaling q. This avoids truncating a negative difference. Set infinitude counts the values themselves.",
+      "definitions": "The product uses the first k primes, with k a positive integer. The resulting value q is a positive prime. Each candidate q may have its own witness k.",
+      "hypotheses": "Write $p_1=2,p_2=3,p_3=5,\\ldots$ for the primes in increasing order. For each positive integer $k$, let $P_k=\\prod_{i=1}^{k}p_i$. Take the difference $P_k-p_{k+1}$ in the integers.",
+      "reviewer": "site-review-HX1hwPUS2yQakt8Ffte68GDb2uV-BMED2uVwRNkFKcE",
+      "scope": "For one and two factors the signed differences are minus one and one. Neither qualifies. Index zero is excluded and would give minus one under the empty product convention. A repeated value would count only once.",
+      "source_statement": "Are there infinitely many distinct primes $q$ for which some positive integer $k$ satisfies\n\n$$q=P_k-p_{k+1}\\,?$$"
+    },
+    "dependencies": "Natural number addition, finite products, indexed primes and infinitude of a set.",
+    "domains": "The product uses the first k primes, with k a positive integer. The resulting value q is a positive prime. Each candidate q may have its own witness k.",
+    "nonvacuity": "Taking three factors gives twenty-three and four factors give 199. Taking seven factors gives 510491, a composite number.",
+    "preparer": "site-publication-4c90b5fbe6423ba3b7936e9a51c29dce10bf5be2",
+    "reviewer": "site-review-HX1hwPUS2yQakt8Ffte68GDb2uV-BMED2uVwRNkFKcE",
+    "source_sha256": "574e64e38f76ce6117fb654f7654be5603d7828cdbb40e5cac8365d382cb079a",
+    "target_digest": "4a090b8454a84157c42f6c64b52b144b88a6009c8c6cd429c4a8cc5b19c10737"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel D Gibson"
+    ],
+    "locator": "Daniel D Gibson, OEIS A367182, revision seventeen, lines five and six, defining difference and conjecture of infinitude.",
+    "path": "README.md",
+    "prior_credit": "Daniel D Gibson proposed this conjecture in November 2023. The difference sequence was recorded by N. J. A. Sloane. LAPRAI contributed the definitions in Open Math Agents. A reduction by bing2572770813-cell depends on two counting estimates.",
+    "revision": "4c90b5fbe6423ba3b7936e9a51c29dce10bf5be2",
+    "sha256": "574e64e38f76ce6117fb654f7654be5603d7828cdbb40e5cac8365d382cb079a"
+  },
+  "source_digest": "574e64e38f76ce6117fb654f7654be5603d7828cdbb40e5cac8365d382cb079a",
+  "sources": {
+    "README.md": {
+      "sha256": "574e64e38f76ce6117fb654f7654be5603d7828cdbb40e5cac8365d382cb079a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Nth\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Set.Finite.Basic\n\nnoncomputable def gibsonProduct (k : ℕ) : ℕ :=\n  ∏ i ∈ Finset.range k, Nat.nth Nat.Prime i\n\ndef wishpool_target_prop : Prop :=\n  Set.Infinite {q : ℕ | Nat.Prime q ∧\n    ∃ k : ℕ, 1 ≤ k ∧ gibsonProduct k = q + Nat.nth Nat.Prime k}\n",
+    "state": "preparing",
+    "target_digest": "4a090b8454a84157c42f6c64b52b144b88a6009c8c6cd429c4a8cc5b19c10737"
+  },
+  "target_id": "proposition"
+}
