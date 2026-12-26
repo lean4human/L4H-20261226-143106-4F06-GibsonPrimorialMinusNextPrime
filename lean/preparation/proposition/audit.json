@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one are excluded automatically. The first positive difference, one at index two, therefore does not appear.",
+      "clause": "prime",
+      "conclusion": "Every counted value is prime, in agreement with the first words of the source definition.",
+      "definitions": "The predicate is ordinary natural prime, requiring a natural number at least two and no proper nontrivial divisor.",
+      "dependencies": "Lean uses the Mathlib natural primality predicate and the exact signed arithmetic bridge.",
+      "hypotheses": "Primality is a separate requirement inside the set comprehension, so choosing an index alone never makes a value eligible.",
+      "nonvacuity": "The fourth index gives 199 by exact product and subtraction, and trial division confirms its primality.",
+      "quantifiers": "The membership witness starts from a natural candidate value and then asks for an appropriate index.",
+      "scope_and_credit": "Gibson’s revision seventeen specifies prime outputs, whereas the related signed source includes composites and smaller values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to one the product is two. At k equal to zero the empty product is one but the index is excluded.",
+      "clause": "product",
+      "conclusion": "The product is the count-indexed primorial and does not include the next prime being subtracted.",
+      "definitions": "The first k elements of the strictly increasing prime enumeration are the factors in the finite product.",
+      "dependencies": "The frozen Lean product has the same body as the pinned definition by LAPRAI in Open Math Agents.",
+      "hypotheses": "The range has exactly k positions and begins at zero, where the library returns the first prime two.",
+      "nonvacuity": "The cases with three and four factors evaluate to thirty and two hundred ten.",
+      "quantifiers": "The single positive index is chosen separately for each prime value inside the set comprehension.",
+      "scope_and_credit": "This is the meaning of the count-indexed primorial in the fixed entry and in the first definition in A002110.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one factor the subtrahend is three. For two factors it is five. For four factors it is eleven.",
+      "clause": "index",
+      "conclusion": "The subtrahend is the immediate next prime, with no free choice of a neighboring prime or a constant shift.",
+      "definitions": "The natural nth enumeration is zero-based, so its entry at index k is the next prime in one-based indexing.",
+      "dependencies": "Mathlib supplies the index conversion and positivity of each enumerated prime.",
+      "hypotheses": "The primes strictly increase and the factors in the product use only earlier enumeration positions.",
+      "nonvacuity": "At the valid fourth index the product 210 and next prime eleven leave the qualifying positive prime 199.",
+      "quantifiers": "The prime to subtract is fixed by the same positive witness index chosen for the product.",
+      "scope_and_credit": "The indexed next prime is explicit in revision seventeen. This separates the claim from the plus and unit-shift variants.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two signed differences at positive index are minus one and one and neither can yield an accepted prime.",
+      "clause": "difference",
+      "conclusion": "The equality is equivalent in both directions to the guarded natural subtraction defining the prior Lean set.",
+      "definitions": "Equality of the product with the prime plus the subtrahend expresses subtraction in the integers without natural underflow.",
+      "dependencies": "Lean checked the set equality using the identical primorials, prime positivity and natural-number cancellation.",
+      "hypotheses": "Since the candidate is prime it is positive, so the next prime must be strictly below the product in a valid witness.",
+      "nonvacuity": "For the third index the difference is twenty-three, so a legitimate positive natural solution exists.",
+      "quantifiers": "Each candidate prime must have at least one witness index at least one that satisfies the additive equality.",
+      "scope_and_credit": "Uses the prescribed subtraction rule of Gibson and the exact earlier OMA definition of the same set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first nine printed terms and three further verified terms establish finite existence only.",
+      "clause": "infinite",
+      "conclusion": "The set would contain a value beyond each proposed upper bound, which is the source conjecture on an infinite sequence.",
+      "definitions": "The infinitude predicate applies to the defined set of outputs and not to the whole collection of ordinary primes.",
+      "dependencies": "The inspected independent reduction proves the implication only with both the rough-value and off-diagonal counting estimates.",
+      "hypotheses": "There is no finite bound on the witness indices and no additional hypothesis on prime densities.",
+      "nonvacuity": "The definition gives bona fide prime values, and their strictly increasing signed differences from the second index rule out repeats there.",
+      "quantifiers": "Set infinitude is about distinct natural prime values, even if a hypothetical value could be represented more than once.",
+      "scope_and_credit": "The conjecture was added in Gibson’s revision three in November 2023. The later counting argument is conditional and credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "50aac241b8e9fae3fae67b202621110135664b0d9198f7e774d3a2d27f8318c8",
+  "repository": "lean4human/L4H-20261226-143106-4F06-GibsonPrimorialMinusNextPrime",
+  "reviewer_operation": "site-review-HX1hwPUS2yQakt8Ffte68GDb2uV-BMED2uVwRNkFKcE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the positive-prime condition, the finite product of earlier primes, the fixed next prime at the same index, the signed equality and the requirement for infinitely many distinct values. The source edition and frozen Lean file agree on the positive index and the domain of the values. Lean independently proves equivalence to the pinned guarded-subtraction statement.",
+  "source_digest": "574e64e38f76ce6117fb654f7654be5603d7828cdbb40e5cac8365d382cb079a",
+  "target_id": "proposition"
+}
