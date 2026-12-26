@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-143106-4F06-GibsonPrimorialMinusNextPrime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "4a090b8454a84157c42f6c64b52b144b88a6009c8c6cd429c4a8cc5b19c10737",
+      "source": {
+        "revision": "4c90b5fbe6423ba3b7936e9a51c29dce10bf5be2",
+        "path": "README.md",
+        "sha256": "574e64e38f76ce6117fb654f7654be5603d7828cdbb40e5cac8365d382cb079a",
+        "authors": [
+          "Daniel D Gibson"
+        ],
+        "locator": "Daniel D Gibson, OEIS A367182, revision seventeen, lines five and six, defining difference and conjecture of infinitude.",
+        "prior_credit": "Daniel D Gibson proposed this conjecture in November 2023. The difference sequence was recorded by N. J. A. Sloane. LAPRAI contributed the definitions in Open Math Agents. A reduction by bing2572770813-cell depends on two counting estimates."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many distinct primes $q$ for which some positive integer $k$ satisfies\n\n$$q=P_k-p_{k+1}\\,?$$",
+          "title": "Infinitely many primes obtained by subtracting the next prime from a primorial",
+          "value": "The product fixes the offset because the next prime must be subtracted. Infinitely many distinct prime values are required. The more familiar shifts by one pose a separate question."
+        },
+        "zh": {
+          "statement": "是否有无穷多个不同的素数 $q$，使得对某个正整数 $k$ 有\n\n$$q=P_k-p_{k+1}\\,?$$",
+          "title": "前若干个素数的乘积减去下一个素数能得到无穷多个不同的素数吗",
+          "value": "乘积一旦确定，要减去的数也随之确定，恰好是下一个素数。问题要求得到无穷多个不同的素数。常见的素数阶乘加一或减一问题采用另一种规则。"
+        }
+      }
+    }
+  }
 }
